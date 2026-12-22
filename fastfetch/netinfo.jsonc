@@ -1,0 +1,46 @@
+{
+  "logo": null,
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "magenta",
+      "title": "blue"
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "command",
+      "key": "\uf0ac public ",
+      "text": "curl -fs -m 5 https://api.ipify.org || echo unavailable"
+    },
+    {
+      "type": "localip",
+      "key": "\uf0e8 ip     ",
+      "showIpv6": false,
+      "showPrefixLen": true,
+      "defaultRouteOnly": true,
+      "format": "{ipv4} ({ifname})"
+    },
+    {
+      "type": "command",
+      "key": "\uf132 vpn    ",
+      "text": "i=$(route -n get 1.1.1.1 2>/dev/null | awk '/interface/{print $2}'); case \"$i\" in utun*|ppp*|ipsec*) echo \"on ($i)\";; \"\") echo \"offline\";; *) echo \"off\";; esac"
+    },
+    {
+      "type": "command",
+      "key": "\udb81\udc69 router ",
+      "text": "route -n get default 2>/dev/null | awk '/gateway/{print $2}'"
+    },
+    {
+      "type": "dns",
+      "key": "\uf233 dns    "
+    },
+    {
+      "type": "wifi",
+      "key": "\uf1eb wifi   ",
+      "format": "{ssid} ({signal-quality})"
+    },
+    "break"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.config/welcome/apple-m.txt",
+    "width": 26,
+    "height": 13,
+    "padding": {
+      "top": 2,
+      "left": 4,
+      "right": 8
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "magenta",
+      "title": "blue"
+    }
+  },
+  "modules": [
+    "break",
+    "break",
+    {
+      "type": "title",
+      "format": "{#1;34}{user-name}"
+    },
+    {
+      "type": "custom",
+      "format": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "localip",
+      "key": "\uf0e8 ip     ",
+      "showIpv6": false,
+      "showPrefixLen": true,
+      "defaultRouteOnly": true,
+      "format": "{ipv4}"
+    },
+    {
+      "type": "command",
+      "key": "\uf132 vpn    ",
+      "text": "i=$(route -n get 1.1.1.1 2>/dev/null | awk '/interface/{print $2}'); case \"$i\" in utun*|ppp*|ipsec*) echo \"on ($i)\";; \"\") echo \"offline\";; *) echo \"off\";; esac"
+    },
+    {
+      "type": "command",
+      "key": "\udb81\udc69 router ",
+      "text": "route -n get default 2>/dev/null | awk '/gateway/{print $2}'"
+    },
+    {
+      "type": "dns",
+      "key": "\uf233 dns    "
+    },
+    {
+      "type": "wifi",
+      "key": "\uf1eb wifi   ",
+      "format": "{ssid}"
+    },
+    "break",
+    {
+      "type": "os",
+      "key": "\uf179 os     ",
+      "format": "{name} {version-id}"
+    },
+    {
+      "type": "memory",
+      "key": "\uf2db memory ",
+      "format": "{percentage} of {total}"
+    },
+    {
+      "type": "disk",
+      "key": "\uf0a0 disk   ",
+      "folders": "/",
+      "format": "{size-free} free"
+    },
+    {
+      "type": "battery",
+      "key": "\uf240 power  ",
+      "format": "{capacity}"
+    },
+    {
+      "type": "uptime",
+      "key": "\uf017 uptime ",
+      "format": "{days}d {hours}h {minutes}m"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#31}\u25cf{#} {#33}\u25cf{#} {#32}\u25cf{#} {#36}\u25cf{#} {#34}\u25cf{#} {#35}\u25cf{#}"
+    }
+  ]
+}

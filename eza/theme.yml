@@ -1,0 +1,62 @@
+colourful: true
+filekinds:
+  normal: {foreground: "#cdd6f4"}
+  directory: {foreground: "#89b4fa", is_bold: true}
+  symlink: {foreground: "#89dceb"}
+  pipe: {foreground: "#7f849c"}
+  block_device: {foreground: "#eba0ac"}
+  char_device: {foreground: "#eba0ac"}
+  socket: {foreground: "#7f849c"}
+  special: {foreground: "#cba6f7"}
+  executable: {foreground: "#a6e3a1", is_bold: true}
+  mount_point: {foreground: "#74c7ec"}
+perms:
+  user_read: {foreground: "#f9e2af"}
+  user_write: {foreground: "#f38ba8"}
+  user_execute_file: {foreground: "#a6e3a1"}
+  user_execute_other: {foreground: "#a6e3a1"}
+  group_read: {foreground: "#f9e2af"}
+  group_write: {foreground: "#f38ba8"}
+  group_execute: {foreground: "#a6e3a1"}
+  other_read: {foreground: "#f9e2af"}
+  other_write: {foreground: "#f38ba8"}
+  other_execute: {foreground: "#a6e3a1"}
+  special_user_file: {foreground: "#cba6f7"}
+  special_other: {foreground: "#cba6f7"}
+  attribute: {foreground: "#7f849c"}
+size:
+  number_byte: {foreground: "#a6adc8"}
+  number_kilo: {foreground: "#94e2d5"}
+  number_mega: {foreground: "#f9e2af"}
+  number_giga: {foreground: "#fab387"}
+  number_huge: {foreground: "#f38ba8"}
+  unit_byte: {foreground: "#7f849c"}
+  unit_kilo: {foreground: "#94e2d5"}
+  unit_mega: {foreground: "#f9e2af"}
+  unit_giga: {foreground: "#fab387"}
+  unit_huge: {foreground: "#f38ba8"}
+git:
+  new: {foreground: "#a6e3a1"}
+  modified: {foreground: "#f9e2af"}
+  deleted: {foreground: "#f38ba8"}
+  renamed: {foreground: "#94e2d5"}
+  typechange: {foreground: "#f5c2e7"}
+  ignored: {foreground: "#6c7086"}
+  conflicted: {foreground: "#eba0ac"}
+file_type:
+  image: {foreground: "#f9e2af"}
+  video: {foreground: "#f38ba8"}
+  music: {foreground: "#a6e3a1"}
+  lossless: {foreground: "#94e2d5"}
+  crypto: {foreground: "#eba0ac"}
+  document: {foreground: "#f5c2e7"}
+  compressed: {foreground: "#fab387"}
+  temp: {foreground: "#6c7086"}
+  compiled: {foreground: "#74c7ec"}
+  build: {foreground: "#fab387"}
+  source: {foreground: "#cba6f7"}
+punctuation: {foreground: "#585b70"}
+date: {foreground: "#b4befe"}
+header: {foreground: "#bac2de", is_underline: true}
+symlink_path: {foreground: "#89dceb"}
+broken_symlink: {foreground: "#f38ba8"}
