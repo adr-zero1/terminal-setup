@@ -1,0 +1,112 @@
+#!/bin/bash
+source "$CONFIG_DIR/colors.sh"
+P="$CONFIG_DIR/plugins"
+FONT="MesloLGLDZ Nerd Font"
+mkdir -p "$CONFIG_DIR/state"
+
+sketchybar --bar height=28 margin=0 y_offset=0 corner_radius=0 position=top sticky=on topmost=off \
+  color=$BAR border_width=0 blur_radius=0 shadow=off padding_left=6 padding_right=6
+
+sketchybar --default updates=when_shown \
+  icon.font="$FONT:Bold:14.0" icon.color=$TEXT icon.padding_left=8 icon.padding_right=6 \
+  label.font="$FONT:Bold:12.0" label.color=$TEXT label.padding_left=0 label.padding_right=8
+
+sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged
+
+sketchybar --add item arch left \
+  --set arch icon.drawing=off label.drawing=off width=38 \
+    background.drawing=on background.color=0x00000000 background.height=24 background.corner_radius=7 \
+    background.image="$CONFIG_DIR/icons/logo.png" background.image.scale=0.25 background.image.padding_left=7 \
+    script="$P/hover.sh 0x40b794ff" click_script="$CONFIG_DIR/bin/panel dragon" \
+  --subscribe arch mouse.entered mouse.exited \
+  --add item arch.gap left \
+  --set arch.gap width=6 icon.drawing=off label.drawing=off background.drawing=off
+
+for i in 1 2 3 4 5 6; do
+  sketchybar --add space space.$i left \
+    --set space.$i associated_space=$i icon=$i icon.font="$FONT:Bold:12.0" icon.color=$DIM icon.highlight_color=$INK \
+      icon.padding_left=9 icon.padding_right=9 label.drawing=off \
+      background.color=$BLUE background.height=28 background.corner_radius=0 background.drawing=off script="$P/space.sh"
+done
+
+sketchybar --add item app.gap left \
+  --set app.gap width=8 icon.drawing=off label.drawing=off background.drawing=off
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  sketchybar --add item app.$i left \
+    --set app.$i drawing=off icon.drawing=off label.drawing=off width=30 background.image.padding_left=3 \
+      background.drawing=on background.color=0x00000000 background.height=24 background.corner_radius=7
+done
+sketchybar --add item apps left \
+  --set apps drawing=off updates=on update_freq=3 script="$P/apps.sh" \
+  --subscribe apps front_app_switched system_woke
+
+sketchybar --add item front_app left \
+  --set front_app icon= icon.color=$DIM icon.padding_left=12 script="$P/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+sketchybar --add item clock center \
+  --set clock icon= icon.color=$BLUE update_freq=10 script="$P/clock.sh" \
+  --add item timer center \
+  --set timer drawing=off updates=on icon=󱎫 icon.padding_left=4 script="$P/timer.sh" click_script="$P/timer_click.sh"
+
+PANEL="$CONFIG_DIR/bin/panel"
+
+sketchybar --add item control right \
+  --set control icon= icon.color=$BLUE label.drawing=off icon.padding_right=8 click_script="$PANEL control"
+
+if [ -f "$HOME/Library/LaunchAgents/local.cyberwallpaper.plist" ]; then
+  sketchybar --add event wallpaper_change local.cyberwallpaper.changed \
+    --add item wallpaper right \
+    --set wallpaper icon.drawing=off label.drawing=off width=30 \
+      background.drawing=on background.color=0x00000000 background.height=22 background.corner_radius=7 \
+      background.image="$CONFIG_DIR/icons/moving.png" background.image.scale=0.25 \
+      script="$P/wallpaper.sh" click_script="$P/wallpaper.sh click" \
+    --subscribe wallpaper wallpaper_change mouse.entered mouse.exited
+fi
+
+sketchybar --add item battery right \
+  --set battery click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" icon.color=$GREEN label.color=$GREEN update_freq=60 script="$P/battery.sh" \
+  --subscribe battery system_woke power_source_change \
+  --add item volume right \
+  --set volume icon.color=$YELLOW label.color=$YELLOW script="$P/volume.sh" click_script="$PANEL control" \
+  --subscribe volume volume_change mouse.scrolled \
+  --add item bright right \
+  --set bright icon= icon.color=$CYAN label.color=$CYAN update_freq=30 script="$P/bright.sh" click_script="$PANEL control" \
+  --subscribe bright brightness_change mouse.scrolled \
+  --add item ram right \
+  --set ram icon=󰍛 icon.color=$VIOLET label.color=$VIOLET label.width=38 update_freq=10 script="$P/ram.sh" \
+  --add item cpu right \
+  --set cpu icon= icon.color=$RED label.color=$RED label.width=38 update_freq=5 script="$P/cpu.sh" click_script="open -a 'Activity Monitor'" \
+  --add item net right \
+  --set net icon= icon.color=$CYAN label.color=$CYAN label.width=70 label.align=left update_freq=3 script="$P/net.sh" click_script="$PANEL security"
+
+sketchybar --add item tray.pad right \
+  --set tray.pad width=4 icon.drawing=off label.drawing=off background.drawing=off
+
+TRAY=(
+  "ollama com.electron.ollama 0x33dfe6ff"
+  "amethyst com.amethyst.Amethyst 0x40a877fa"
+  "vpn com.atrix.rusvpn 0x337fd68a"
+  "dragon local.firedragon.pet 0x33ff8a5a"
+  "cockatiel local.cockatiel.pet 0x33ffdf80"
+)
+for entry in "${TRAY[@]}"; do
+  set -- $entry
+  sketchybar --add item "tray.$1" right \
+    --set "tray.$1" drawing=off icon.drawing=off label.drawing=off width=34 \
+      background.drawing=on background.color=0x00000000 background.height=22 background.corner_radius=7 \
+      background.image="$CONFIG_DIR/icons/$1.png" background.image.scale=0.25 \
+      script="$P/hover.sh $3" click_script="open -b $2" \
+    --subscribe "tray.$1" mouse.entered mouse.exited
+done
+sketchybar --set tray.dragon associated_display=1 --set tray.cockatiel associated_display=1 --set net associated_display=1
+
+sketchybar --add item tray right \
+  --set tray drawing=off updates=on update_freq=10 script="$P/tray.sh" \
+  --subscribe tray front_app_switched system_woke
+
+sketchybar --add item music left \
+  --set music drawing=off updates=on icon= icon.color=$GREEN label.max_chars=20 associated_display=1 script="$P/music.sh" click_script="open -a Spotify" \
+  --subscribe music spotify_change
+
+sketchybar --update
