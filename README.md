@@ -49,6 +49,8 @@ In VS Code, the script installs the Catppuccin extension. Pick it with `Cmd+K` t
 
 A solid dark bar in the Tokyo Night colors that takes the place of the Mac menu bar.
 
+![The bar with the menu and the Control panel open](docs/bar.jpg)
+
 | Part | Shows | Click |
 |---|---|---|
 | Logo | | Menu: About This Mac, System Settings, App Store, Activity Monitor, iTerm2, log out, lock, sleep, restart, shut down |
